@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
 
-// Base URL for all API calls - points to production backend server
-const API_BASE_URL = 'https://eventify-production-bbb4.up.railway.app';
+// Base URL for API calls - set with REACT_APP_API_URL (see src/config.js)
+import { API_BASE_URL } from '../config';
 
 function Events() {
 	// State variables for managing component data and UI

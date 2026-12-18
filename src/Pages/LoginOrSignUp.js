@@ -10,6 +10,7 @@ import './LoginOrSignUp.css';
 import React, { useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
+import { API_BASE_URL } from '../config';
 
 // SVG icon component for "show password" (eye open)
 function EyeIcon() {
@@ -128,7 +129,7 @@ function LoginOrSignUp() {
 
 		try {
 			// Send POST request to signup API endpoint
-			const res = await fetch("https://eventify-production-bbb4.up.railway.app/api/auth/signup", {
+			const res = await fetch(`${API_BASE_URL}/api/auth/signup`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"
@@ -175,7 +176,7 @@ function LoginOrSignUp() {
 
 		try {
 			// Send POST request to login API endpoint
-			const res = await fetch("https://eventify-production-bbb4.up.railway.app/api/auth/login", {
+			const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"

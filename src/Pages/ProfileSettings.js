@@ -2,6 +2,7 @@ import './ProfileSettings.css';
 import { useEffect, useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
+import { API_BASE_URL } from '../config';
 
 function ProfileSettings() {
 	// State variables for form inputs
@@ -95,9 +96,8 @@ function ProfileSettings() {
 				currentPassword: currentPassword || undefined, // Only include if provided
 				newPassword: newPassword || undefined, // Only include if provided
 			};
-			
 			// Send PUT request to update profile endpoint
-			const res = await fetch('https://eventify-production-bbb4.up.railway.app/api/user/me', {
+			const res = await fetch(`${API_BASE_URL}/api/user/me`, {
 				method: 'PUT',
 				headers: {
 					'Content-Type': 'application/json',

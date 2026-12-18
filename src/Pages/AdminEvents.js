@@ -1,8 +1,8 @@
 import './AdminEvents.css';
 import { useEffect, useState } from 'react';
 
-// Base URL for API calls - points to production backend server
-const API_BASE_URL = 'https://eventify-production-bbb4.up.railway.app';
+// Base URL for API calls - set with REACT_APP_API_URL (see src/config.js)
+import { API_BASE_URL } from '../config';
 
 export default function AdminEvents() {
 	// State variables for managing events and UI
