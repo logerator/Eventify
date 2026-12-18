@@ -2,6 +2,7 @@ import './ProfileSettings.css';
 import { useEffect, useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
+import { API_BASE_URL } from '../config';
 
 function ProfileSettings() {
 	const [username, setUsername] = useState('');
@@ -61,7 +62,7 @@ function ProfileSettings() {
 				currentPassword: currentPassword || undefined,
 				newPassword: newPassword || undefined,
 			};
-			const res = await fetch('https://eventify-production-bbb4.up.railway.app/api/user/me', {
+			const res = await fetch(`${API_BASE_URL}/api/user/me`, {
 				method: 'PUT',
 				headers: {
 					'Content-Type': 'application/json',

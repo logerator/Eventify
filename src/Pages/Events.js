@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
 
-const API_BASE_URL = 'https://eventify-production-bbb4.up.railway.app';
+import { API_BASE_URL } from '../config';
 
 function Events() {
 	const [health, setHealth] = useState(null);

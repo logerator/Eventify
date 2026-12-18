@@ -10,6 +10,7 @@ import './LoginOrSignUp.css';
 import React, { useState } from 'react';
 import Toast from '../components/Toast';
 import { useToast } from '../hooks/useToast';
+import { API_BASE_URL } from '../config';
 
 function EyeIcon() {
 	return (
@@ -94,7 +95,7 @@ function LoginOrSignUp() {
 		}
 
 		try {
-			const res = await fetch("https://eventify-production-bbb4.up.railway.app/api/auth/signup", {
+			const res = await fetch(`${API_BASE_URL}/api/auth/signup`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"
@@ -129,7 +130,7 @@ function LoginOrSignUp() {
 		e.preventDefault();
 
 		try {
-			const res = await fetch("https://eventify-production-bbb4.up.railway.app/api/auth/login", {
+			const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"

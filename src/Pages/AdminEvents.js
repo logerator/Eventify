@@ -1,7 +1,7 @@
 import './AdminEvents.css';
 import { useEffect, useState } from 'react';
 
-const API_BASE_URL = 'https://eventify-production-bbb4.up.railway.app';
+import { API_BASE_URL } from '../config';
 
 export default function AdminEvents() {
 	const [events, setEvents] = useState([]);
